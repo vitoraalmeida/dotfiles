@@ -4,9 +4,9 @@
 * stylelint-disable at-rule-no-unknown
 */
 
-@define-color accent_color #1e9177;
-@define-color accent_bg_color #1e9177;
-@define-color accent_fg_color #b8c8c4;
+@define-color accent_color #1a7f67;
+@define-color accent_bg_color #1a7f67;
+@define-color accent_fg_color #c0cecb;
 
 @define-color destructive_bg_color #933636;
 @define-color destructive_fg_color #b8c8c4;
@@ -57,9 +57,9 @@
 @define-color theme_unfocused_selected_fg_color @accent_fg_color;
 
 :root {
-    --accent-color: #1e9177;
-    --accent-bg-color: #1e9177; 
-    --accent-fg-color: #b8c8c4;
+    --accent-color: #1a7f67;
+    --accent-bg-color: #1a7f67; 
+    --accent-fg-color: #c0cecb;
 
     --destructive-bg-color: #933636;
     --destructive-fg-color: #b8c8c4;
@@ -96,8 +96,8 @@
     --sidebar-border-color: @window_bg_color;
 
     --warning-bg-color: #0c4035;
-    --warning-fg-color: #d6f5ee;
-    --warning-color: #26a589;
+    --warning-fg-color: #d6f5ef;
+    --warning-color: #166050;
 
     --success-color: #167a63;
     --success-bg-color: #0a4336;

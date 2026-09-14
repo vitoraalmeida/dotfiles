@@ -4,9 +4,9 @@
 * stylelint-disable at-rule-no-unknown
 */
 
-@define-color accent_color #1e9177;
-@define-color accent_bg_color #1e9177;
-@define-color accent_fg_color #b8c8c4;
+@define-color accent_color #1a7f67;
+@define-color accent_bg_color #1a7f67;
+@define-color accent_fg_color #c0cecb;
 
 @define-color destructive_bg_color #933636;
 @define-color destructive_fg_color #b8c8c4;

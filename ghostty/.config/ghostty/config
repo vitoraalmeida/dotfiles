@@ -1,0 +1,37 @@
+# Importa o tema osaka (mesma estrutura do alacritty)
+config-file = themes/osaka
+
+# Janela
+window-padding-x = 10
+window-padding-y = 8
+background-opacity = 0.97
+
+# Fonte
+font-family = Iosevka Nerd Font Mono
+font-size = 14
+
+# Scrollback (alacritty: 10000 linhas; ghostty usa bytes, ~4MiB)
+scrollback-limit = 4194304
+mouse-scroll-multiplier = 6
+
+# Cursor: block, sem piscar
+cursor-style = block
+cursor-style-blink = false
+
+# Seleção vai direto pro clipboard
+copy-on-select = clipboard
+
+# Esconder mouse ao digitar
+mouse-hide-while-typing = true
+
+# OSC 52 (CopyPaste no alacritty): permitir ler e escrever clipboard
+clipboard-read = allow
+clipboard-write = allow
+
+# Keybinds equivalentes
+keybind = ctrl+equal=increase_font_size:1
+keybind = ctrl+plus=increase_font_size:1
+keybind = ctrl+minus=decrease_font_size:1
+keybind = ctrl+zero=reset_font_size
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard

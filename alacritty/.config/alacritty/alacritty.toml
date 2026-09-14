@@ -38,7 +38,7 @@ family = "Iosevka Nerd Font Mono"
 style = "Bold Italic"
 
 [font.offset]
-x = -1
+x = 0
 y = 0
 
 [cursor]
