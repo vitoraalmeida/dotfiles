@@ -108,6 +108,7 @@ for PACKAGE in \
     niri \
     noctalia \
     alacritty \
+    ghostty \
     nvim \
     gtk \
     fontconfig \

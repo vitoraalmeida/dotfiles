@@ -7,6 +7,7 @@ HOME="${HOME:?}"
 sync_dir() {
     SRC="$1"
     DEST="$2"
+    shift 2
 
     [ -d "$SRC" ] || return 0
 
@@ -16,11 +17,40 @@ sync_dir() {
     # -L: desreferencia symlinks (Stow cria links no $HOME, inclusive os
     # próprios diretórios de config; sem -L o find não os atravessa).
     find -L "$SRC" -mindepth 1 -maxdepth 1 | while IFS= read -r ITEM; do
+        NAME="$(basename "$ITEM")"
+
+        for EXCLUDE in "$@"; do
+            [ "$NAME" = "$EXCLUDE" ] && continue 2
+        done
+
         cp -aL "$ITEM" "$TEMP_DEST"/ 2>/dev/null || true
     done
 
     rm -rf "$DEST"
     mv "$TEMP_DEST" "$DEST"
+}
+
+# ~/.local/bin mistura nossos scripts (symlinks do Stow) com entry points
+# gerados por pip/pipx e binários baixados. Sincroniza só os nomes que já
+# existem no repo — para versionar um script novo, copie-o para cá antes.
+sync_scripts() {
+    SRC_DIR="$HOME/.local/bin"
+    DEST_DIR="$DOTFILES/scripts/.local/bin"
+
+    [ -d "$SRC_DIR" ] && [ -d "$DEST_DIR" ] || return 0
+
+    TEMP_DEST="$(mktemp -d "$(dirname "$DEST_DIR")/.sync.XXXXXX")"
+
+    find "$DEST_DIR" -mindepth 1 -maxdepth 1 -type f | while IFS= read -r ITEM; do
+        NAME="$(basename "$ITEM")"
+        SRC_ITEM="$SRC_DIR/$NAME"
+
+        [ -e "$SRC_ITEM" ] || continue
+        cp -aL "$SRC_ITEM" "$TEMP_DEST"/ 2>/dev/null || true
+    done
+
+    rm -rf "$DEST_DIR"
+    mv "$TEMP_DEST" "$DEST_DIR"
 }
 
 sync_dir "$HOME/.config/niri" \
@@ -47,11 +77,15 @@ sync_dir "$HOME/.config/fontconfig" \
 sync_dir "$HOME/.config/pipewire" \
          "$DOTFILES/pipewire/.config/pipewire"
 
-sync_dir "$HOME/.local/bin" \
-         "$DOTFILES/scripts/.local/bin"
+sync_dir "$HOME/.config/ghostty" \
+         "$DOTFILES/ghostty/.config/ghostty"
 
+sync_scripts
+
+# mimeapps.list é específico da máquina e mutável; não versionar.
 sync_dir "$HOME/.local/share/applications" \
-         "$DOTFILES/applications/.local/share/applications"
+         "$DOTFILES/applications/.local/share/applications" \
+         mimeapps.list
 
 # Quando gerenciado pelo Stow, ~/.profile já É o arquivo do repo — nada a copiar.
 if [ -f "$HOME/.profile" ] && [ ! -L "$HOME/.profile" ]; then

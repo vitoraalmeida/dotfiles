@@ -11,6 +11,7 @@ Dotfiles pessoais para uma única máquina: **Void Linux + niri + Noctalia v5**
 | `niri/` | `~/.config/niri` — compositor (binds, window-rules, `gpu-mode.kdl`, `noctalia.kdl`) |
 | `noctalia/` | `~/.config/noctalia` — shell v5 (`config.toml`) |
 | `alacritty/` | `~/.config/alacritty` — terminal + tema osaka |
+| `ghostty/` | `~/.config/ghostty` — terminal alternativo + tema osaka |
 | `nvim/` | `~/.config/nvim` — LazyVim |
 | `gtk/`, `fontconfig/`, `pipewire/` | configs de GTK 3/4, fontes (Iosevka Nerd Font) e áudio |
 | `shell/` | `~/.profile` (PATH, Flatpak exports, ssh-agent fixo) |
