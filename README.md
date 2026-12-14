@@ -13,9 +13,9 @@ Dotfiles pessoais para uma única máquina: **Void Linux + niri + Noctalia v5**
 | `alacritty/` | `~/.config/alacritty` — terminal + tema osaka |
 | `ghostty/` | `~/.config/ghostty` — terminal alternativo + tema osaka |
 | `nvim/` | `~/.config/nvim` — LazyVim |
-| `gtk/`, `fontconfig/`, `pipewire/` | configs de GTK 3/4, fontes (Iosevka Nerd Font) e áudio |
+| `gtk/`, `fontconfig/` | configs de GTK 3/4 e fontes (Iosevka Nerd Font) |
 | `shell/` | `~/.profile` (PATH, Flatpak exports, ssh-agent fixo) |
-| `scripts/` | `~/.local/bin` — `gpu-mode`, `niri-session-services`, `brave-intel`, `unimatrix` |
+| `scripts/` | `~/.local/bin` — `niri-session-services`, `brave-intel`, `unimatrix` |
 | `applications/` | `~/.local/share/applications` — entradas .desktop (Brave, wiremix, yazi) |
 | `dconf/` | export de `/org/gnome/desktop/interface/` (tema GTK) |
 | `snapshots/` | estado do Noctalia (`settings.toml` da barra) restaurado pelo install.sh |
@@ -64,7 +64,7 @@ autorreferenciais (bug que já ocorreu).
 
 ### As duas listas de pacotes
 
-- **`xbps-roots.txt`** (curada, mão): os 97 pacotes **raiz** do setup — os que
+- **`xbps-roots.txt`** (curada, mão): os 98 pacotes **raiz** do setup — os que
   representam decisões reais; XBPS puxa todo o resto como dependência. É a
   lista usada pela reinstall (o `install-niri-noctalia-secure.sh` do
   voidinstall a consome). Para identificá-las, o restante foi eliminado por
@@ -94,10 +94,12 @@ git checkout <hash> -- caminho/arquivo   # só um arquivo
 
 ## Específico desta máquina
 
-- **`niri/.config/niri/gpu-mode.kdl`**: fixa o render device (Intel
-  `pci-0000:00:02.0`, dGPU NVIDIA `01:00.0` ignorada). Alternativas em
-  `gpu-modes/` (`hdmi.kdl`, `vfio.kdl`), trocadas pelo script `gpu-mode` em
-  `~/.local/bin`. Noutra GPU, regenerar.
+- **`niri/.config/niri/gpu-mode.kdl`**: fallback do render device (Intel
+  `pci-0000:00:02.0`, dGPU NVIDIA `01:00.0` ignorada) para instalações sem o
+  voidinstall. Com o pipeline, o perfil efetivo vem de
+  `~/.config/niri-machine/gpu-mode.kdl` e é trocado por
+  `/usr/local/bin/gpu-mode` (`vfio`/`hdmi`/`status`), fora do Stow. Noutra GPU,
+  regenerar.
 - **Fonte**: Iosevka Nerd Font (alacritty, noctalia, fontconfig). O script do
   voidinstall instala; manualmente: baixar `Iosevka.zip` de
   https://github.com/ryanoasis/nerd-fonts/releases e extrair em
@@ -105,6 +107,8 @@ git checkout <hash> -- caminho/arquivo   # só um arquivo
 - **`niri-session-services`**: terminava com `noctalia msg templates-apply`
   na versão original, mas foi removido de propósito — os templates do Noctalia
   escreveriam nos configs GTK/Alacritty, que são symlinks do Stow, alterando o
-  repo por trás. Os temas vêm versionados aqui (`gtk/`, `alacritty/`).
+  repo por trás. Os temas vêm versionados aqui (`gtk/`, `alacritty/`). Esta
+  versão é o fallback para instalações manuais; com o voidinstall, o Niri usa
+  `/usr/local/bin/niri-session-services`.
 - **Wallpapers** (`osaka-jade-bg*.jpg` na raiz): referenciados por
   `snapshots/noctalia-state/settings.toml` em `~/Pictures/Wallpapers`.

@@ -1,3 +1,4 @@
+7zip
 NetworkManager
 Vulkan-Tools
 adw-gtk-theme
@@ -27,6 +28,7 @@ font-firacode
 fwupd
 fzf
 gamemode
+ghostty
 gnome-keyring
 gnutls-32bit
 grim
@@ -55,7 +57,6 @@ noto-fonts-ttf
 nvidia
 nvidia-libs-32bit
 nvme-cli
-p7zip
 parted
 pavucontrol
 pipewire

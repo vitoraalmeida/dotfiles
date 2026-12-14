@@ -74,18 +74,16 @@ sync_dir "$HOME/.config/gtk-4.0" \
 sync_dir "$HOME/.config/fontconfig" \
          "$DOTFILES/fontconfig/.config/fontconfig"
 
-sync_dir "$HOME/.config/pipewire" \
-         "$DOTFILES/pipewire/.config/pipewire"
-
 sync_dir "$HOME/.config/ghostty" \
          "$DOTFILES/ghostty/.config/ghostty"
 
 sync_scripts
 
-# mimeapps.list é específico da máquina e mutável; não versionar.
+# mimeapps.list é específico da máquina e mimeinfo.cache é gerado pelo
+# update-desktop-database; nenhum dos dois deve ser versionado.
 sync_dir "$HOME/.local/share/applications" \
          "$DOTFILES/applications/.local/share/applications" \
-         mimeapps.list
+         mimeapps.list mimeinfo.cache
 
 # Quando gerenciado pelo Stow, ~/.profile já É o arquivo do repo — nada a copiar.
 if [ -f "$HOME/.profile" ] && [ ! -L "$HOME/.profile" ]; then

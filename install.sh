@@ -46,7 +46,7 @@ backup_target() {
         esac
     fi
 
-    REL="${TARGET#$HOME/}"
+    REL="${TARGET#"$HOME"/}"
     DEST="$BACKUP/$REL"
 
     mkdir -p "$(dirname "$DEST")"
@@ -78,9 +78,9 @@ echo
 backup_target "$HOME/.config/niri"
 backup_target "$HOME/.config/noctalia"
 backup_target "$HOME/.config/alacritty"
+backup_target "$HOME/.config/ghostty"
 backup_target "$HOME/.config/nvim"
 backup_target "$HOME/.config/fontconfig"
-backup_target "$HOME/.config/pipewire"
 
 # GTK é dividido em dois diretórios.
 backup_target "$HOME/.config/gtk-3.0"
@@ -112,7 +112,6 @@ for PACKAGE in \
     nvim \
     gtk \
     fontconfig \
-    pipewire \
     scripts \
     applications \
     shell
